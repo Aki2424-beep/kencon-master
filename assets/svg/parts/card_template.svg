@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172.91 274.96">
+  <!-- 「目指せ!建コンマスター」表面カードテンプレート骨格(要件定義 §9.4)
+       イベント・得意分野カード共通。{{...}} を palettes.json / events.json の値で置換する。
+       角丸はSVGでは持たず、外側コンテナのCSS(border-radius + overflow:hidden)で付与する。 -->
+
+  <!-- 背景: palettes.json cards.*.bg -->
+  <rect class="card-bg" width="172.91" height="274.96" fill="{{BG}}"/>
+
+  <!-- 白フチ(要否未確定 §9.8。入稿PNG版の仕様。使う場合は display を外す) -->
+  <rect class="card-frame" x="8" y="8" width="156.91" height="258.96" rx="13"
+        fill="none" stroke="#fff" stroke-width="4.2" display="none"/>
+
+  <!-- タイトル帯: palettes.json cards.*.ink -->
+  <path class="card-pill" fill="{{INK}}" d="M25.51,39.69c0-7.83,6.34-14.17,14.17-14.17h93.55c7.83,0,14.17,6.35,14.17,14.17h0c0,7.83-6.34,14.17-14.17,14.17H39.68c-7.83,0-14.17-6.35-14.17-14.17h0Z"/>
+  <text class="card-title" x="86.46" y="45.1" text-anchor="middle" fill="#fff"
+        font-size="15.5" font-weight="900" letter-spacing="1"
+        font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',Meiryo,sans-serif">{{TITLE}}</text>
+
+  <!-- 中央円(支給SVGから抽出した実パス。cx=86.46 cy=106.3 r=42.52) -->
+  <path class="card-circle" fill="{{CIRCLE}}" opacity="{{CIRCLE_OPACITY}}" fill-rule="evenodd" d="M43.94,106.3c0-23.48,19.04-42.52,42.52-42.52s42.52,19.04,42.52,42.52-19.04,42.52-42.52,42.52-42.52-19.04-42.52-42.52h0Z"/>
+
+  <!-- アイコン: assets/svg/icons/ev_*.svg の path をこの <g> 内へそのまま挿入
+       (アイコンはカード座標系で作成済みのため座標変換不要) -->
+  <g class="card-icon">{{ICON_PATHS}}</g>
+
+  <!-- 効果パネル: palettes.json cards.*.ink -->
+  <rect class="card-panel" x="25.51" y="158.74" width="121.89" height="90.71" rx="8.5" fill="{{INK}}"/>
+
+  <!-- 効果本文: events.json lines[] を1行=1tspanで。先頭行 y=179.5、以降 dy=12.9 -->
+  <text class="card-body" x="86.46" y="179.5" text-anchor="middle" fill="#fff"
+        font-size="11" font-weight="700" letter-spacing=".4"
+        font-family="'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic',Meiryo,sans-serif">{{BODY_TSPANS}}</text>
+</svg>

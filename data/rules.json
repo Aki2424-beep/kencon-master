@@ -1,0 +1,43 @@
+{
+  "_comment": "ゲームルール定義（要件定義 §7・§12）。バランス調整はこのファイルだけで行う（NFR-05）。",
+  "fields": {
+    "douro":  { "name": "道路",     "color": "#1E63C8" },
+    "kasen":  { "name": "河川",     "color": "#2E9E4F" },
+    "kouwan": { "name": "港湾",     "color": "#7B2FA0" },
+    "jousui": { "name": "上下水道", "color": "#E58A00" }
+  },
+  "stages": {
+    "survey":      { "name": "調査",     "asset": "chousa",  "order": 0, "color": "#1E63C8" },
+    "planning":    { "name": "計画",     "asset": "keikaku", "order": 1, "color": "#2E9E4F" },
+    "design":      { "name": "設計",     "asset": "sekkei",  "order": 2, "color": "#7B2FA0" },
+    "maintenance": { "name": "維持管理", "asset": "iji",     "order": 3, "color": "#E58A00" }
+  },
+  "deck": {
+    "copiesPerCard": 6,
+    "_note": "分野4×段階4=16種 × 6枚 = 96枚（§7.1）"
+  },
+  "hand": { "size": 5 },
+  "stageComplete": {
+    "default": 3,
+    "specialty": 2,
+    "_note": "R-1: 同段階3枚（分野不問）で完了。全て得意分野一致なら2枚で完了。混在は3枚。"
+  },
+  "adjustAction": {
+    "minDiscard": 2,
+    "_note": "R-2: 選択肢B＝①1枚引く→②2枚以上捨てる→③5枚まで補充"
+  },
+  "eventPhase": {
+    "cardsPerRound": 1,
+    "_note": "R-5: 全員1巡の最後に1枚公開・発動。省庁予算UPで次回増枚（EXTRA_EVENTS_NEXT_TURN）"
+  },
+  "players": { "min": 2, "max": 4 },
+  "decisions": {
+    "R-1": "業務段階の完了条件: 通常=同段階3枚（分野不問）、全て得意分野一致なら2枚",
+    "R-2": "選択肢B: 1枚引く→2枚以上捨てる→5枚まで補充",
+    "R-3": "イベント対象: PLAY系=手札、DISCARD系=場の未完了レーン。完了レーンは保護",
+    "R-4": "得意分野カードは山札に含めない",
+    "R-5": "イベントは全員1巡の最後に発動、以後繰り返し",
+    "R-6": "全4段階完了で即終了・先着単独勝利",
+    "R-7": "手番順はランダム決定"
+  }
+}

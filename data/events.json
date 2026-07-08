@@ -1,0 +1,142 @@
+{
+  "_comment": "イベントカード定義（§7.3・§7.4）。全18種×各2枚=36枚。★ _placeholder:true のカードは効果・文言がダミー（Excel正データ確定後に差し替え）。icon は assets/svg/icons/ev_{id}.svg。null はプレースホルダ表示（§9.8）。fx は3Dミニマップ演出キー（§5.5.3。null=共通演出フォールバック）。",
+  "effectTypes": {
+    "PLAY_ONE_OF":            "指定段階を手札から1枚プレイ可（任意）",
+    "PLAY_ANY":               "好きな段階を手札から1枚プレイ可（任意）",
+    "DISCARD_ONE_OF":         "指定段階（fields指定あれば分野も一致）を場から1枚捨て（強制）",
+    "DISCARD_ALL_OF":         "指定段階を場から全捨て（強制）",
+    "PASS_HAND":              "手札を隣へ渡す",
+    "EXTRA_EVENTS_NEXT_TURN": "次イベントフェーズの公開枚数を増やす",
+    "DRAW_LOOK_KEEP":         "複数枚見て一部を手札に、残りを山札へ戻す",
+    "STEAL_HAND_RANDOM":      "隣の手札から見ずに1枚奪う",
+    "STEAL_FIELD_CARD":       "隣の未完了場札から1枚選び手札へ"
+  },
+  "events": [
+    {
+      "id": "ev_surveyor", "name": "測量士取得", "category": "survey",
+      "flavor": "測量士試験に合格しスキルアップ！", "copies": 2,
+      "effect": { "type": "PLAY_ONE_OF", "source": "HAND", "stages": ["survey"], "target": "ALL", "optional": true },
+      "lines": ["測量士試験に合格し", "スキルアップ!", "全プレイヤーは自分", "の手札から「調査」", "カードを1枚プレイ", "できる。"],
+      "icon": "ev_surveyor", "fx": null
+    },
+    {
+      "id": "ev_typhoon", "name": "台風接近", "category": "survey",
+      "flavor": "台風接近により業務の進捗が遅れそう。", "copies": 2,
+      "effect": { "type": "DISCARD_ONE_OF", "source": "FIELD", "stages": ["survey", "maintenance"], "target": "ALL", "optional": false },
+      "lines": ["台風接近により業務", "の進捗が遅れそう。", "全プレイヤーは自分", "の場の「調査」か", "「維持管理」カード", "1枚を捨てる。"],
+      "icon": null, "fx": "typhoon"
+    },
+    {
+      "id": "ev_drone", "name": "ドローン調査", "category": "survey",
+      "flavor": "ドローン調査により業務効率UP！", "copies": 2,
+      "effect": { "type": "PLAY_ONE_OF", "source": "HAND", "stages": ["survey"], "target": "ALL", "optional": true },
+      "lines": ["ドローン調査により", "業務効率UP!", "全プレイヤーは自分", "の手札から「調査」", "カードを1枚プレイ", "できる。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_printer3d", "name": "3Dプリンター", "category": "design", "_placeholder": true,
+      "flavor": "3Dプリンターで模型作成、検討が捗る！", "copies": 2,
+      "effect": { "type": "PLAY_ONE_OF", "source": "HAND", "stages": ["design"], "target": "ALL", "optional": true },
+      "lines": ["3Dプリンターで", "模型を作成!", "全プレイヤーは自分", "の手札から「設計」", "カードを1枚プレイ", "できる。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_meeting", "name": "地元説明会", "category": "planning",
+      "flavor": "地元説明会が円滑に進んだ！", "copies": 2, "_placeholder": true,
+      "effect": { "type": "PLAY_ONE_OF", "source": "HAND", "stages": ["planning"], "target": "ALL", "optional": true },
+      "lines": ["地元説明会が", "円滑に進んだ!", "全プレイヤーは自分", "の手札から「計画」", "カードを1枚プレイ", "できる。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_bimcim", "name": "BIM/CIM", "category": "design", "_placeholder": true,
+      "flavor": "BIM/CIM活用で設計を効率化！", "copies": 2,
+      "effect": { "type": "PLAY_ONE_OF", "source": "HAND", "stages": ["design"], "target": "ALL", "optional": true },
+      "lines": ["BIM/CIM活用で", "設計を効率化!", "全プレイヤーは自分", "の手札から「設計」", "カードを1枚プレイ", "できる。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_ai_image", "name": "AI画像解析", "category": "survey", "_placeholder": true,
+      "flavor": "AI画像解析により調査を省力化！", "copies": 2,
+      "effect": { "type": "PLAY_ONE_OF", "source": "HAND", "stages": ["survey"], "target": "ALL", "optional": true },
+      "lines": ["AI画像解析により", "調査を省力化!", "全プレイヤーは自分", "の手札から「調査」", "カードを1枚プレイ", "できる。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_pe", "name": "技術士取得", "category": "all", "_placeholder": true,
+      "flavor": "難関資格・技術士に合格！", "copies": 2,
+      "effect": { "type": "PLAY_ANY", "source": "HAND", "target": "ALL", "optional": true },
+      "lines": ["難関資格", "「技術士」に合格!", "全プレイヤーは自分", "の手札から好きな", "カードを1枚プレイ", "できる。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_design_change", "name": "設計条件変更", "category": "design", "_placeholder": true,
+      "flavor": "設計条件が変更になり手戻りが発生…", "copies": 2,
+      "effect": { "type": "DISCARD_ONE_OF", "source": "FIELD", "stages": ["design"], "target": "ALL", "optional": false },
+      "lines": ["設計条件が変更に", "なり手戻り発生…。", "全プレイヤーは自分", "の場の「設計」", "カード1枚を", "捨てる。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_estimate_change", "name": "推計条件変更", "category": "planning", "_placeholder": true,
+      "flavor": "将来推計の条件が変わり計画を見直し…", "copies": 2,
+      "effect": { "type": "DISCARD_ONE_OF", "source": "FIELD", "stages": ["planning"], "target": "ALL", "optional": false },
+      "lines": ["将来推計の条件が", "変わり計画見直し…。", "全プレイヤーは自分", "の場の「計画」", "カード1枚を", "捨てる。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_sinkhole", "name": "道路陥没", "category": "maintenance", "_placeholder": true,
+      "flavor": "道路が陥没し被害が出た。", "copies": 2,
+      "effect": { "type": "DISCARD_ONE_OF", "source": "FIELD", "stages": ["maintenance"], "fields": ["douro", "jousui"], "target": "ALL", "optional": false },
+      "lines": ["道路が陥没し", "被害が出た。", "全プレイヤーは場の", "「道路」「上下水道」", "の維持管理カード", "1枚を捨てる。"],
+      "icon": null, "fx": "sinkhole"
+    },
+    {
+      "id": "ev_storm_surge", "name": "高潮", "category": "maintenance", "_placeholder": true,
+      "flavor": "高潮により沿岸部に被害が出た。", "copies": 2,
+      "effect": { "type": "DISCARD_ONE_OF", "source": "FIELD", "stages": ["maintenance"], "fields": ["kasen", "kouwan"], "target": "ALL", "optional": false },
+      "lines": ["高潮により沿岸部", "に被害が出た。", "全プレイヤーは場の", "「河川」「港湾」の", "維持管理カード", "1枚を捨てる。"],
+      "icon": null, "fx": "surge"
+    },
+    {
+      "id": "ev_earthquake", "name": "巨大地震", "category": "maintenance", "_placeholder": true,
+      "flavor": "巨大地震が発生、甚大な被害が…！", "copies": 2,
+      "effect": { "type": "DISCARD_ALL_OF", "source": "FIELD", "stages": ["maintenance"], "target": "ALL", "optional": false },
+      "lines": ["巨大地震が発生!", "甚大な被害が…。", "全プレイヤーは自分", "の場の「維持管理」", "カードをすべて", "捨てる。"],
+      "icon": null, "fx": "quake"
+    },
+    {
+      "id": "ev_transfer", "name": "人事異動", "category": "all", "_placeholder": true,
+      "flavor": "人事異動の季節。担当業務が変わる。", "copies": 2,
+      "effect": { "type": "PASS_HAND", "source": "HAND", "target": "ALL", "optional": false, "direction": "next" },
+      "lines": ["人事異動の季節。", "担当業務が変わる。", "全プレイヤーは自分", "の手札をすべて", "隣のプレイヤーに", "渡す。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_exchange", "name": "人事交流", "category": "all", "_placeholder": true,
+      "flavor": "他社との人事交流でノウハウ獲得！", "copies": 2,
+      "effect": { "type": "STEAL_FIELD_CARD", "source": "FIELD", "target": "ALL", "optional": false, "from": "next" },
+      "lines": ["他社との人事交流", "でノウハウ獲得!", "全プレイヤーは隣の", "場の未完了カード", "から1枚選んで", "手札に加える。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_jv", "name": "共同企業体(JV)", "category": "all", "_placeholder": true,
+      "flavor": "JVを結成して大型業務に挑む！", "copies": 2,
+      "effect": { "type": "STEAL_HAND_RANDOM", "source": "HAND", "target": "ALL", "optional": false, "from": "next" },
+      "lines": ["JVを結成して", "大型業務に挑む!", "全プレイヤーは隣の", "手札から見ずに", "1枚引き抜いて", "手札に加える。"],
+      "icon": null, "fx": null
+    },
+    {
+      "id": "ev_budget_up", "name": "省庁予算UP", "category": "all", "_placeholder": true,
+      "flavor": "省庁予算が増額、受注業務が増えそうだ！", "copies": 2,
+      "effect": { "type": "EXTRA_EVENTS_NEXT_TURN", "source": "GAME", "target": "GAME", "optional": false, "amount": 1 },
+      "lines": ["省庁予算が増額!", "受注業務が", "増えそうだ。", "次のイベントでは", "カードを2枚", "公開する。"],
+      "icon": null, "fx": "budget"
+    },
+    {
+      "id": "ev_rookie", "name": "新入社員覚醒", "category": "all", "_placeholder": true,
+      "flavor": "新入社員が大活躍！", "copies": 2,
+      "effect": { "type": "DRAW_LOOK_KEEP", "source": "DECK", "target": "ALL", "optional": false, "look": 3, "keep": 1 },
+      "lines": ["新入社員が大活躍!", "全プレイヤーは山札", "の上から3枚を見て", "1枚を手札に加え、", "残りを山札の下に", "戻す。"],
+      "icon": null, "fx": null
+    }
+  ]
+}

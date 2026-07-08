@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>目指せ！建コンマスター！</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/three.min.js"></script>
+</head>
+<body>
+
+<!-- ============ タイトル（静止背景版・FR-60） ============ -->
+<div id="scr-title" class="screen active">
+  <div class="title-bg">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8ED4F7"/><stop offset=".7" stop-color="#C8ECFA"/><stop offset="1" stop-color="#EAF8FE"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#sky)"/>
+      <circle cx="330" cy="52" r="26" fill="#FFE58A" opacity=".9"/>
+      <ellipse cx="90" cy="60" rx="34" ry="12" fill="#fff" opacity=".85"/>
+      <ellipse cx="250" cy="90" rx="42" ry="13" fill="#fff" opacity=".7"/>
+      <path d="M0 220 L60 150 L120 220 Z" fill="#5FAF52"/>
+      <path d="M80 220 L130 170 L180 220 Z" fill="#4A9A44"/>
+      <rect x="180" y="140" width="26" height="80" fill="#9FC4E8"/>
+      <rect x="214" y="120" width="30" height="100" fill="#F2F5F7"/>
+      <rect x="252" y="155" width="22" height="65" fill="#9FC4E8"/>
+      <rect x="300" y="132" width="8" height="60" fill="#F5B01E"/>
+      <rect x="266" y="132" width="76" height="7" fill="#F5B01E"/>
+      <path d="M300 132 L340 139 L300 139 Z" fill="#D99A0C"/>
+      <rect x="336" y="139" width="3" height="28" fill="#9AA2AB"/>
+      <rect x="330" y="167" width="14" height="10" fill="#D99A0C"/>
+      <rect x="0" y="218" width="400" height="82" fill="#7ECB5F"/>
+      <path d="M0 245 C 120 225, 280 265, 400 240 L400 300 L0 300 Z" fill="#8A929B"/>
+      <path d="M0 252 C 120 232, 280 272, 400 247" stroke="#F5F7F9" stroke-width="3" stroke-dasharray="14 12" fill="none"/>
+    </svg>
+    <canvas id="titleCv"></canvas><!-- 3Dタイトルシーン（FR-60。既定は非表示） -->
+  </div>
+  <button id="btnSoundTitle" class="sound-btn">🔊 音あり</button>
+  <div class="title-inner">
+    <p class="title-sub">建設コンサルタントお仕事カードゲーム</p>
+    <h1 class="title-logo"><span class="t1">目指せ！</span><span class="t2">建コン<br>マスター！</span></h1>
+    <div class="title-btns">
+      <button id="btnStart" class="btn primary big">ゲームをはじめる</button>
+      <button id="btnRulesTitle" class="btn ghost">ルールをみる</button>
+    </div>
+    <p class="title-credit">原作: 建設コンサルタンツ協会中国支部 若手の会</p>
+  </div>
+</div>
+
+<!-- ============ プレイヤー設定（FR-01/02） ============ -->
+<div id="scr-setup" class="screen">
+  <div class="panel">
+    <h2>プレイヤー設定</h2>
+    <div class="row-label">プレイ人数</div>
+    <div id="countBtns" class="seg"></div>
+    <div id="playerRows"></div>
+    <div class="panel-btns">
+      <button id="btnSetupBack" class="btn ghost">もどる</button>
+      <button id="btnToSpecialty" class="btn primary">つぎへ（得意分野）</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 得意分野選択（FR-03） ============ -->
+<div id="scr-specialty" class="screen">
+  <div class="panel">
+    <h2 id="spTitle">得意分野をえらぶ</h2>
+    <p id="spWho" class="sp-who"></p>
+    <div id="spCards" class="sp-cards"></div>
+    <div id="spSummary" class="sp-summary"></div>
+    <div class="panel-btns">
+      <button id="btnSpBack" class="btn ghost">もどる</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ メインゲーム（§5.2） ============ -->
+<div id="scr-game" class="screen">
+  <!-- 3D町ミニマップ（§5.5.2） -->
+  <div id="mapWrap">
+    <canvas id="cv"></canvas>
+    <div class="zoneLabel" id="lb0">調査</div>
+    <div class="zoneLabel" id="lb1">河川</div>
+    <div class="zoneLabel" id="lb2">道路</div>
+    <div class="zoneLabel" id="lb3">上下水道</div>
+    <div class="zoneLabel" id="lb4">港湾</div>
+    <div id="oppChips"></div>
+    <div id="evtBanner"><div class="nm" id="evtName"></div><div class="fl" id="evtFlavor"></div></div>
+  </div>
+
+  <!-- 中央: 山札・捨て札・イベント山札＋進行ログ -->
+  <div id="midBar">
+    <div class="pile" id="pileEvent" title="イベント山札">
+      <div class="pile-card" id="pileEventCard"></div><div class="pile-cnt" id="cntEvent">36</div>
+    </div>
+    <div class="pile" id="pileDeck" title="山札">
+      <div class="pile-card" id="pileDeckCard"></div><div class="pile-cnt" id="cntDeck">-</div>
+    </div>
+    <div class="pile" id="pileDiscard" title="捨て札">
+      <div class="pile-card ghost" id="pileDiscardCard">捨て札</div><div class="pile-cnt" id="cntDiscard">0</div>
+    </div>
+    <div id="logBox" aria-live="polite"></div>
+  </div>
+
+  <!-- 場: 業務段階4レーン -->
+  <div id="lanesOwner">🏗 あなたの現場</div>
+  <div id="lanes"></div>
+
+  <!-- 手番バー -->
+  <div id="turnBar">
+    <span class="who" id="turnWho">-</span>
+    <span class="sep"></span>
+    <button id="btnSoundGame" class="mini-btn">🔊 音あり</button>
+    <button id="btnRulesGame" class="mini-btn">ルール</button>
+  </div>
+
+  <!-- 手札（横スクロール） -->
+  <div id="handWrap"><div id="hand"></div></div>
+
+  <!-- アクション（FR-11） -->
+  <div id="actionBar">
+    <div id="promptBar" class="hidden"></div>
+    <div id="actionBtns">
+      <button id="btnActA" class="btn action" disabled>
+        <b>選択肢A</b><small>1枚引いて 1枚出す</small>
+      </button>
+      <button id="btnActB" class="btn action alt" disabled>
+        <b>選択肢B</b><small>業務調整（手札整理）</small>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ リザルト（FR-41/42） ============ -->
+<div id="scr-result" class="screen">
+  <div class="result-inner">
+    <p class="result-sub">全4業務段階を完了！</p>
+    <h2 class="result-title">🏆 建コンマスター 🏆</h2>
+    <p class="result-name" id="resultName"></p>
+    <div class="title-btns">
+      <button id="btnAgain" class="btn primary big">もう一度あそぶ</button>
+      <button id="btnToTitle" class="btn ghost">タイトルにもどる</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CPUプレイ表示（テンポ調整・視認性） ============ -->
+<div id="playToast" class="hidden">
+  <div class="pt-cards" id="ptCards"></div>
+  <div class="pt-text" id="ptText"></div>
+</div>
+
+<!-- ============ 手番交代カバー（パス&プレイ用） ============ -->
+<div id="handoff" class="overlay hidden">
+  <div class="handoff-box">
+    <p id="handoffName">-</p>
+    <p class="handoff-note">端末をわたしてください</p>
+    <button id="btnHandoffOk" class="btn primary big">じゅんびOK！</button>
+  </div>
+</div>
+
+<!-- ============ 汎用モーダル（カード拡大・イベント・選択） ============ -->
+<div id="modal" class="overlay hidden">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- ============ ルール説明（FR-50） ============ -->
+<div id="rulesModal" class="overlay hidden">
+  <div class="modal-box rules-box">
+    <h3>🎴 あそびかた</h3>
+    <div class="rules-body">
+
+      <section class="rb">
+        <h4 class="rb-h">🎯 ゲームの目的</h4>
+        <p>カードを場に出して、4つの<b>業務段階</b>をぜんぶ完了させよう！ いちばん早く完了した人が<b>建コンマスター</b>！</p>
+        <div class="rb-flow">
+          <span class="st" style="background:var(--road)">調査</span><i>▶</i>
+          <span class="st" style="background:var(--river)">計画</span><i>▶</i>
+          <span class="st" style="background:var(--port)">設計</span><i>▶</i>
+          <span class="st" style="background:var(--water)">維持管理</span>
+        </div>
+        <p class="rb-note">※ 完了させる順番は自由！</p>
+      </section>
+
+      <section class="rb">
+        <h4 class="rb-h">✅ 業務段階の完了のしかた</h4>
+        <div class="rb-two">
+          <div class="rb-box">
+            <b>ふつうルート</b>
+            <div class="mini-cards"><i></i><i></i><i></i></div>
+            <p>同じ段階のカード<b>3枚</b><br><small>（分野はバラバラでOK）</small></p>
+          </div>
+          <div class="rb-box sp">
+            <b>得意ルート ⭐</b>
+            <div class="mini-cards"><i class="sp"></i><i class="sp"></i></div>
+            <p>ぜんぶ<b>得意分野</b>なら<b>2枚</b>で完了！</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="rb">
+        <h4 class="rb-h">🔁 じぶんのターン（どちらかえらぶ）</h4>
+        <div class="rb-two">
+          <div class="rb-box actA">
+            <b>選択肢A</b>
+            <p>1枚引く<br>▼<br>1枚場に出す</p>
+            <span class="rb-tag">基本はこっち！</span>
+          </div>
+          <div class="rb-box actB">
+            <b>選択肢B 業務調整</b>
+            <p>1枚引く<br>▼<br>2枚以上捨てる<br>▼<br>5枚まで補充</p>
+            <span class="rb-tag">手札が詰まったら</span>
+          </div>
+        </div>
+        <p class="rb-note">※ 引くのは山札でも、捨て札のいちばん上でもOK！</p>
+      </section>
+
+      <section class="rb">
+        <h4 class="rb-h">⚡ イベント</h4>
+        <p>全員が1回ずつ番を終えると、イベントカードが1枚めくられて<b>全員に</b>効果が発動！ いいことも、わるいことも…</p>
+        <p class="rb-note">🛡 完了ずみの業務段階は、イベントの被害を受けない（保護）</p>
+      </section>
+
+      <section class="rb">
+        <h4 class="rb-h">💡 かちかたのコツ</h4>
+        <ul>
+          <li>得意分野のカードを集めると<b>2枚で完了</b>できて早い！</li>
+          <li>捨て札のいちばん上もチェック。ほしいカードは見のがすな！</li>
+          <li>画面上の<b>相手の名前チップをタップ</b>すると、相手の現場がのぞける！</li>
+        </ul>
+      </section>
+
+    </div>
+    <button id="btnRulesClose" class="btn primary">とじる</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

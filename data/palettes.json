@@ -1,0 +1,25 @@
+{
+  "_comment": "カード配色定義(要件定義 §9.5)。カード面・裏面の色はここだけを正とする。",
+  "cards": {
+    "event": {
+      "bg": "#7d4698",
+      "ink": "#040000",
+      "circle": "#ffffff",
+      "circleOpacity": 0.3
+    },
+    "specialty": {
+      "bg": "#cd6e13",
+      "ink": "#3c210c",
+      "circle": "#eba782",
+      "circleOpacity": 1.0
+    }
+  },
+  "backs": {
+    "event": "#7d4698",
+    "specialty": "#cd6e13",
+    "gyoumu": "#8ec6dc",
+    "_note_gyoumu": "業務段階裏面の水色は仮値(§9.8)。正式カラーコード確定後に差し替える。"
+  },
+  "text": "#ffffff",
+  "uiAccent": "#7d4698"
+}

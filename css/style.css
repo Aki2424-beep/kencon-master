@@ -1,0 +1,472 @@
+/* style.css — 目指せ！建コンマスター！（スマホ縦基準・§5.2/§5.3） */
+:root {
+  --ink: #173250;
+  --accent: #7d4698;          /* UIテーマ=イベント紫（§9.5） */
+  --orange: #cd6e13;
+  --board: #EFE3CE;
+  --road: #1E63C8; --river: #2E9E4F; --port: #7B2FA0; --water: #E58A00;
+  --back-event: #7d4698; --back-specialty: #cd6e13; --back-gyoumu: #8ec6dc;
+  --card-ratio: 172.91 / 274.96;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--ink); background: #CFE9F5; overflow: hidden;
+}
+button { font-family: inherit; cursor: pointer; }
+
+/* ===== 画面切替 ===== */
+.screen { display: none; height: 100%; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ===== 共通ボタン ===== */
+.btn {
+  border: none; border-radius: 14px; font-weight: 900; color: #fff;
+  background: var(--accent); padding: 12px 22px; font-size: 15px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.25); transition: transform .08s;
+}
+.btn:active { transform: translateY(3px); box-shadow: none; }
+.btn.big { font-size: 18px; padding: 16px 34px; }
+.btn.primary { background: var(--accent); }
+.btn.ghost { background: rgba(23,50,80,.55); }
+.btn:disabled { opacity: .45; cursor: default; }
+.mini-btn {
+  border: none; border-radius: 9px; font-weight: 800; font-size: 11px;
+  padding: 5px 10px; background: #fff; color: var(--ink);
+  box-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+
+/* ===== タイトル ===== */
+#scr-title { position: relative; align-items: center; justify-content: center; }
+.title-bg { position: absolute; inset: 0; }
+.title-bg svg { width: 100%; height: 100%; }
+/* 3Dタイトルシーン（FR-60。.mode3d 付与でSVG→canvasに切替） */
+.title-bg canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+.title-bg.mode3d svg { display: none; }
+.title-bg.mode3d canvas { display: block; }
+/* 効果音ON/OFF（§5.3） */
+.sound-btn {
+  position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; z-index: 5;
+  border: none; border-radius: 999px; font-weight: 800; font-size: 12px;
+  padding: 8px 14px; background: rgba(255,255,255,.92); color: var(--ink);
+  box-shadow: 0 2px 0 rgba(23,50,80,.25);
+}
+.sound-btn.off, .mini-btn.off { opacity: .55; }
+.title-inner {
+  position: relative; text-align: center; display: flex; flex-direction: column;
+  align-items: center; gap: 18px; padding: 20px;
+}
+.title-sub {
+  font-weight: 800; font-size: clamp(12px, 3.4vw, 15px); color: #fff;
+  background: var(--ink); border-radius: 999px; padding: 6px 18px;
+}
+.title-logo { line-height: 1.05; }
+.title-logo .t1 {
+  display: block; font-size: clamp(26px, 8vw, 44px); color: var(--ink);
+  text-shadow: 2px 2px 0 #fff;
+}
+.title-logo .t2 {
+  display: block; font-size: clamp(44px, 14vw, 84px); font-weight: 900; color: var(--accent);
+  -webkit-text-stroke: 2px #fff; paint-order: stroke;
+  text-shadow: 4px 5px 0 rgba(23,50,80,.28);
+}
+.title-btns { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.title-credit { font-size: 11px; font-weight: 700; color: rgba(23,50,80,.65); }
+
+/* ===== 設定パネル ===== */
+#scr-setup, #scr-specialty { align-items: center; justify-content: center; background: linear-gradient(180deg, #BFD9A8, #A9CD8F); padding: 14px; }
+.panel {
+  width: min(560px, 100%); max-height: 100%; overflow-y: auto;
+  background: var(--board); border: 3px solid #fff; border-radius: 20px;
+  box-shadow: 0 6px 0 rgba(23,50,80,.18); padding: 20px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.panel h2 { font-size: 20px; letter-spacing: .1em; }
+.row-label { font-weight: 800; font-size: 13px; color: #8A7551; }
+.seg { display: flex; gap: 8px; }
+.seg button {
+  flex: 1; border: 2.5px solid #C4B392; background: #fff; color: #8A7551;
+  border-radius: 12px; font-weight: 900; font-size: 16px; padding: 10px 0;
+}
+.seg button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.p-row {
+  display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.7);
+  border-radius: 12px; padding: 8px 10px; margin-top: 8px; flex-wrap: wrap;
+}
+.p-row .p-no { font-weight: 900; width: 30px; text-align: center; color: #fff; background: var(--ink); border-radius: 8px; padding: 3px 0; font-size: 12px; }
+.p-row input {
+  flex: 1; min-width: 90px; border: 2px solid #C4B392; border-radius: 9px;
+  padding: 7px 9px; font-family: inherit; font-weight: 800; font-size: 14px; color: var(--ink);
+}
+.p-row .seg { flex: 0 0 auto; }
+.p-row .seg button { font-size: 12px; padding: 7px 12px; flex: none; }
+.p-row select { border: 2px solid #C4B392; border-radius: 9px; padding: 6px; font-family: inherit; font-weight: 800; font-size: 12px; color: var(--ink); }
+.panel-btns { display: flex; gap: 10px; justify-content: space-between; margin-top: 4px; }
+
+/* ===== 得意分野選択 ===== */
+.sp-who { font-weight: 900; font-size: 15px; color: var(--accent); }
+.sp-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sp-card { border: none; background: none; padding: 0; border-radius: 10px; transition: transform .12s; }
+.sp-card:active { transform: scale(.95); }
+.sp-card .cardface { border: 3px solid transparent; }
+.sp-card:hover .cardface { border-color: var(--accent); }
+.sp-summary { display: flex; flex-direction: column; gap: 4px; font-weight: 800; font-size: 13px; }
+.sp-summary .done { color: #4A7A3A; }
+
+/* ===== カード共通（§9.2: 角丸はコンテナCSSで付与） ===== */
+.cardface {
+  aspect-ratio: var(--card-ratio); border-radius: 8.5%/5.3%;
+  overflow: hidden; background: #ddd; display: block; position: relative;
+  box-shadow: 0 2px 6px rgba(23,50,80,.3);
+}
+.cardface svg { display: block; width: 100%; height: 100%; }
+.cardback { position: absolute; inset: 0; }
+.cardback svg { width: 100%; height: 100%; }
+.bk-gyoumu .b_st2 { fill: var(--back-gyoumu); }     /* 裏面色替え（§9.3） */
+.bk-specialty .b_st2 { fill: var(--back-specialty); }
+.bk-event .b_st2 { fill: var(--back-event); }
+
+/* ===== メインゲーム ===== */
+#scr-game { background: linear-gradient(180deg, #BFD9A8, #A9CD8F); }
+
+/* --- ミニマップ --- */
+#mapWrap { position: relative; flex: 0 0 27%; min-height: 150px; background: #A8E0F7; overflow: hidden; }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#mapWrap.static { background: linear-gradient(180deg, #A8E0F7 55%, #7ECB5F 55%); }
+#mapWrap.static .zoneLabel { position: static; display: inline-block; margin: 4px 6px; transform: none; }
+#mapWrap.static::after {
+  content: "🏙️ 3Dミニマップ非対応環境（静止表示）"; position: absolute; bottom: 6px; right: 8px;
+  font-size: 10px; font-weight: 700; color: rgba(23,50,80,.6);
+}
+.zoneLabel {
+  position: absolute; transform: translate(-50%, -50%);
+  font-weight: 900; color: #fff; font-size: clamp(11px, 1.8vw, 17px); letter-spacing: .15em;
+  text-shadow: 0 1px 4px rgba(23,50,80,.75), 0 0 2px rgba(23,50,80,.9);
+  pointer-events: none; white-space: nowrap;
+}
+@media (max-width: 480px) { .zoneLabel { font-size: 10.5px; letter-spacing: .04em; } }
+/* 得意分野ゾーンはカードと同じ分野色のピルで表示（「調査」ゾーンはラベル非表示） */
+.zoneLabel.fieldZone {
+  padding: 2px 10px; border-radius: 999px; letter-spacing: .08em;
+  text-shadow: none; box-shadow: 0 2px 6px rgba(23,50,80,.35);
+  border: 1.5px solid rgba(255,255,255,.85);
+}
+.zoneLabel.pulse { animation: zonePulse 2.4s ease; }
+@keyframes zonePulse {
+  0%, 100% { text-shadow: 0 1px 4px rgba(23,50,80,.75); transform: translate(-50%,-50%) scale(1); }
+  20%, 60% { text-shadow: 0 0 14px #FFE58A, 0 0 6px #FFD700; transform: translate(-50%,-50%) scale(1.35); }
+  40%, 80% { transform: translate(-50%,-50%) scale(1.15); }
+}
+#oppChips { position: absolute; top: 6px; left: 6px; right: 6px; display: flex; gap: 6px; justify-content: space-between; pointer-events: none; }
+.oppChip {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,.93); border-radius: 10px; padding: 4px 8px;
+  box-shadow: 0 3px 8px rgba(23,50,80,.25); font-size: 11px; font-weight: 800;
+  border: none; font-family: inherit; color: var(--ink);
+  pointer-events: auto; cursor: pointer; transition: transform .1s;
+}
+.oppChip:active { transform: scale(.95); }
+.oppChip.turn { outline: 3px solid #FFD34D; }
+.oppChip .dot { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.oppChip .prog { display: flex; gap: 2px; }
+.oppChip .prog i {
+  width: 13px; height: 13px; border-radius: 4px; background: #D8DCE2;
+  display: flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 9px; font-weight: 900; color: #fff;
+  border: 1.5px solid transparent; box-sizing: border-box;
+}
+.oppChip .prog i.part { background: #fff; }
+.oppChip .hand { font-size: 10px; color: #5A6B80; }
+.oppChip .peek { font-size: 10px; opacity: .55; }
+#evtBanner {
+  position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%) scale(.6);
+  background: rgba(23,50,80,.92); color: #fff; border-radius: 16px; padding: 12px 26px;
+  text-align: center; opacity: 0; pointer-events: none; transition: all .25s cubic-bezier(.2,1.4,.4,1);
+  box-shadow: 0 8px 24px rgba(0,0,0,.35); z-index: 5; max-width: 90%;
+}
+#evtBanner.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+#evtBanner .nm { font-size: clamp(16px, 2.4vw, 23px); font-weight: 900; letter-spacing: .1em; }
+#evtBanner .fl { font-size: clamp(10px, 1.5vw, 13px); opacity: .85; margin-top: 2px; }
+
+/* --- 中央バー: 山札等＋ログ --- */
+#midBar { display: flex; align-items: stretch; gap: 8px; padding: 6px 10px 0; }
+.pile { display: flex; flex-direction: column; align-items: center; flex: none; }
+.pile-card {
+  width: 44px; aspect-ratio: var(--card-ratio); border-radius: 6px; overflow: hidden;
+  position: relative; box-shadow: 2px 2px 0 rgba(23,50,80,.3), 4px 4px 0 rgba(23,50,80,.15);
+  border: 1.5px solid #fff; background: #ccc;
+}
+.pile-card.ghost {
+  border: 2px dashed #C4B392; background: none; box-shadow: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 900; color: #8A7551; text-align: center;
+}
+.pile-card.ghost.has { border: 1.5px solid #fff; }
+.pile-cnt { font-size: 10px; font-weight: 800; color: #47603B; margin-top: 2px; }
+#logBox {
+  flex: 1; min-width: 0; background: rgba(23,50,80,.85); color: #DCE8F5;
+  border-radius: 10px; padding: 5px 9px; font-size: 10.5px; font-weight: 700;
+  overflow-y: auto; max-height: 74px; line-height: 1.5;
+}
+#logBox .new { color: #FFE58A; }
+
+/* --- レーン --- */
+#lanesOwner {
+  flex: none; margin: 4px 12px -2px; font-weight: 900; font-size: 12px; color: #3E5934;
+  display: flex; align-items: center; gap: 6px;
+}
+#lanes { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 10px; }
+.lane {
+  background: rgba(255,255,255,.55); border-radius: 12px; padding: 5px;
+  display: flex; flex-direction: column; gap: 5px; border: 2px solid rgba(255,255,255,.8);
+  min-height: 0;
+}
+.lane.done { background: rgba(255,240,180,.75); border-color: #FFD34D; }
+.lane header {
+  display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;
+  font-weight: 900; font-size: clamp(10px, 2.6vw, 13px); color: #fff; border-radius: 8px; padding: 3px 2px;
+}
+.lane header .need { font-size: 9px; background: rgba(255,255,255,.25); border-radius: 5px; padding: 1px 5px; }
+.lane header .done-badge { font-size: 9px; background: #fff; color: #B8860B; border-radius: 5px; padding: 1px 5px; }
+/* min-height:0 + アイテムのmax-height で、カードがヘッダーに重なる縦はみ出しを防ぐ */
+.lane .slots { flex: 1; display: flex; gap: 4px; justify-content: center; align-items: center; min-height: 0; }
+.lane .slots > * { max-height: 100%; }
+.lane .slot {
+  flex: 1; max-width: 52px; aspect-ratio: var(--card-ratio); border-radius: 6px;
+  border: 2px dashed rgba(23,50,80,.22);
+}
+.lane .fieldcard {
+  flex: 1; max-width: 52px; aspect-ratio: var(--card-ratio); border-radius: 6px; overflow: hidden;
+  border: 1.5px solid #fff; box-shadow: 0 2px 5px rgba(23,50,80,.3); position: relative;
+  animation: cardIn .35s cubic-bezier(.2,1.4,.4,1); padding: 0; background: none;
+}
+.lane .fieldcard svg { display: block; width: 100%; height: 100%; }
+@keyframes cardIn { from { transform: scale(.5) rotate(-8deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+.lane.flash { animation: laneFlash .9s ease 2; }
+@keyframes laneFlash { 50% { box-shadow: 0 0 0 4px #FFD34D, 0 0 22px #FFE58A; } }
+
+/* --- 手番バー --- */
+#turnBar {
+  display: flex; align-items: center; gap: 8px; margin: 0 10px;
+  background: rgba(23,50,80,.9); border-radius: 11px; padding: 5px 10px; color: #fff;
+}
+#turnBar .who { font-weight: 900; font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
+#turnBar .who::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #4CE07E; animation: pulse 1.2s infinite; flex: none; }
+@keyframes pulse { 50% { opacity: .35; } }
+#turnBar .sep { flex: 1; }
+
+/* --- 手札 --- */
+#handWrap { flex: none; overflow-x: auto; overflow-y: visible; padding: 8px 10px 2px; }
+#hand { display: flex; gap: 7px; min-height: 96px; }
+.handcard {
+  flex: none; width: 66px; aspect-ratio: var(--card-ratio); border-radius: 7px; overflow: hidden;
+  border: 2px solid #fff; box-shadow: 0 2px 6px rgba(23,50,80,.35); position: relative;
+  padding: 0; background: #ddd; transition: transform .12s, box-shadow .12s;
+}
+.handcard svg { display: block; width: 100%; height: 100%; }
+.handcard.selectable { outline: 3px solid #4CE07E; outline-offset: -1px; }
+.handcard.selected { transform: translateY(-10px); outline: 3px solid #FFD34D; }
+.handcard.dead { filter: grayscale(.8) brightness(.75); }
+.handcard.facedown { background: none; border: 2px solid #fff; }
+
+/* --- アクションバー --- */
+#actionBar { flex: none; padding: 6px 10px calc(10px + env(safe-area-inset-bottom)); }
+#actionBtns { display: flex; gap: 8px; }
+.btn.action {
+  flex: 1; display: flex; flex-direction: column; gap: 1px; padding: 9px 6px;
+  background: var(--accent); border-radius: 13px;
+}
+.btn.action b { font-size: 14px; }
+.btn.action small { font-size: 10px; font-weight: 700; opacity: .85; }
+.btn.action.alt { background: #3D6B9E; }
+#promptBar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: #FFF3C9; border: 2.5px solid #FFD34D; border-radius: 13px;
+  padding: 8px 12px; margin-bottom: 6px; font-weight: 900; font-size: 12.5px;
+}
+#promptBar .sep { flex: 1; }
+#promptBar .btn { padding: 7px 16px; font-size: 12.5px; border-radius: 10px; }
+.hidden { display: none !important; }
+
+/* ===== オーバーレイ・モーダル ===== */
+.overlay {
+  position: fixed; inset: 0; background: rgba(23,50,80,.6); z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  backdrop-filter: blur(2px);
+}
+.modal-box {
+  width: min(480px, 100%); max-height: 92%; overflow-y: auto;
+  background: var(--board); border: 3px solid #fff; border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4); padding: 16px;
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
+  animation: popIn .25s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes popIn { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-box h3 { font-size: 16px; text-align: center; }
+.modal-box .m-note { font-size: 12px; font-weight: 700; color: #8A7551; text-align: center; }
+.m-cards { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.m-cards .mcard {
+  width: 88px; aspect-ratio: var(--card-ratio); border-radius: 8px; overflow: hidden;
+  border: 3px solid #fff; box-shadow: 0 3px 8px rgba(23,50,80,.35);
+  padding: 0; background: #ddd; transition: transform .1s;
+}
+.m-cards .mcard:active { transform: scale(.94); }
+.m-cards .mcard svg { display: block; width: 100%; height: 100%; }
+.m-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.zoom-card { width: min(240px, 62vw); aspect-ratio: var(--card-ratio); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.4); position: relative; }
+.zoom-card svg { display: block; width: 100%; height: 100%; }
+
+/* イベントカードのフリップ（§5.3: 3Dフリップ演出） */
+.flip-stage { perspective: 900px; }
+.flip-inner {
+  width: min(230px, 60vw); aspect-ratio: var(--card-ratio); position: relative;
+  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3,1.2,.4,1);
+}
+.flip-inner.flipped { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute; inset: 0; backface-visibility: hidden;
+  border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+.flip-face svg { display: block; width: 100%; height: 100%; }
+.flip-face.front { transform: rotateY(180deg); }
+
+/* アクショントースト: CPUのプレイ／イベントで起きたことをカード付きで大きく表示 */
+#playToast {
+  position: fixed; left: 50%; top: 44%; transform: translate(-50%, -50%);
+  z-index: 90; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  pointer-events: none; animation: toastIn .3s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes toastIn { from { transform: translate(-50%, -40%) scale(.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+#playToast .pt-cards { display: flex; gap: 8px; justify-content: center; }
+#playToast .pt-c {
+  width: min(150px, 30vw, 22vh); aspect-ratio: var(--card-ratio); border-radius: 10px; overflow: hidden;
+  border: 3px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.45); background: #ddd; position: relative;
+}
+#playToast .pt-c svg { display: block; width: 100%; height: 100%; }
+#playToast.bad .pt-c { border-color: #FFB4A8; filter: saturate(.75) brightness(.92); }
+#playToast .pt-text {
+  background: rgba(23,50,80,.92); color: #fff; font-weight: 900; font-size: 13.5px;
+  border-radius: 999px; padding: 8px 18px; box-shadow: 0 4px 12px rgba(0,0,0,.3);
+  max-width: 86vw; text-align: center;
+}
+#playToast.bad .pt-text { background: rgba(176,44,28,.95); }
+#playToast.good .pt-text { background: rgba(38,122,66,.95); }
+
+/* イベントカードの吉凶表示・効果説明 */
+.ev-verdict {
+  font-weight: 900; font-size: 14px; color: #fff;
+  border-radius: 999px; padding: 3px 16px; box-shadow: 0 2px 0 rgba(23,50,80,.2);
+}
+.ev-verdict.good { background: #2E9E4F; }
+.ev-verdict.bad { background: #C0392B; }
+.ev-desc {
+  font-weight: 800; font-size: 13px; line-height: 1.6; text-align: center;
+  background: #fff; border: 2px solid #E4D9C2; border-radius: 10px; padding: 8px 12px;
+}
+
+/* イベント被弾レーンの赤フラッシュ */
+.lane.hit { animation: laneHit .7s ease 2; }
+@keyframes laneHit { 50% { box-shadow: 0 0 0 4px #E05545, 0 0 22px #F08072; background: rgba(255,205,195,.8); } }
+
+/* 相手の場ビューア（戦況把握） */
+.ob-lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.ob-lane {
+  background: rgba(255,255,255,.6); border: 2px solid rgba(255,255,255,.9);
+  border-radius: 10px; padding: 4px; display: flex; flex-direction: column; gap: 4px;
+}
+.ob-lane.done { background: rgba(255,240,180,.8); border-color: #FFD34D; }
+.ob-lane header {
+  display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;
+  font-weight: 900; font-size: 11px; color: #fff; border-radius: 7px; padding: 2px;
+}
+.ob-lane header .need { font-size: 9px; background: rgba(255,255,255,.25); border-radius: 5px; padding: 0 5px; }
+.ob-lane header .done-badge { font-size: 9px; background: #fff; color: #B8860B; border-radius: 5px; padding: 0 5px; }
+.ob-slots { display: flex; gap: 4px; justify-content: center; }
+.ob-card, .ob-slot { width: 46px; aspect-ratio: var(--card-ratio); border-radius: 5px; }
+.ob-card { overflow: hidden; border: 1.5px solid #fff; box-shadow: 0 2px 5px rgba(23,50,80,.3); position: relative; }
+.ob-card svg { display: block; width: 100%; height: 100%; }
+.ob-slot { border: 2px dashed rgba(23,50,80,.22); }
+
+/* ルール説明（図解スタイル） */
+.rules-box { max-width: 560px; }
+.rules-body { display: flex; flex-direction: column; gap: 12px; width: 100%; font-size: 12.5px; line-height: 1.65; }
+.rb { background: rgba(255,255,255,.65); border: 2px solid #fff; border-radius: 12px; padding: 10px 12px; }
+.rb-h { font-size: 13.5px; margin-bottom: 6px; color: var(--ink); }
+.rb-note { font-size: 11px; font-weight: 700; color: #8A7551; margin-top: 6px; }
+.rb-flow { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+.rb-flow .st { color: #fff; font-weight: 900; font-size: 12px; border-radius: 999px; padding: 4px 12px; box-shadow: 0 2px 0 rgba(23,50,80,.2); }
+.rb-flow i { font-style: normal; font-size: 10px; color: #8A7551; }
+.rb-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.rb-box {
+  background: #fff; border-radius: 10px; padding: 10px 8px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  border: 2px solid #E4D9C2; font-size: 11.5px;
+}
+.rb-box > b { font-size: 12.5px; }
+.rb-box.sp { border-color: #FFD34D; background: #FFF9E4; }
+.rb-box.actA { border-color: var(--accent); }
+.rb-box.actB { border-color: #3D6B9E; }
+.rb-box.actA > b { color: var(--accent); }
+.rb-box.actB > b { color: #3D6B9E; }
+.rb-tag { font-size: 10px; font-weight: 900; background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 9px; }
+.mini-cards { display: flex; gap: 4px; }
+.mini-cards i {
+  width: 26px; aspect-ratio: var(--card-ratio); border-radius: 4px;
+  background: linear-gradient(160deg, #8EC6DC, #5FA8C8); border: 1.5px solid #fff;
+  box-shadow: 0 2px 4px rgba(23,50,80,.25);
+}
+.mini-cards i.sp { background: linear-gradient(160deg, #FFD34D, #F5A81E); }
+.rules-body ul { padding-left: 18px; }
+.rules-body li { margin: 3px 0; }
+
+/* 手番交代 */
+.handoff-box {
+  background: var(--board); border: 3px solid #fff; border-radius: 20px;
+  padding: 30px 40px; text-align: center; display: flex; flex-direction: column; gap: 12px;
+  animation: popIn .25s cubic-bezier(.2,1.4,.4,1);
+}
+#handoffName { font-size: 24px; font-weight: 900; color: var(--accent); }
+.handoff-note { font-weight: 800; color: #8A7551; }
+
+/* ルール */
+.rules-box { align-items: stretch; }
+.rules-body { font-size: 13.5px; line-height: 1.75; display: flex; flex-direction: column; gap: 8px; }
+.rules-body ul { padding-left: 20px; }
+.rules-box .btn { align-self: center; }
+
+/* ===== リザルト ===== */
+#scr-result { align-items: center; justify-content: center; background: linear-gradient(180deg, #FFE9A8, #FFD34D); }
+.result-inner { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 20px; }
+.result-sub { font-weight: 900; color: #8A6A1E; }
+.result-title { font-size: clamp(30px, 9vw, 54px); color: var(--accent); -webkit-text-stroke: 1.5px #fff; paint-order: stroke; animation: champIn .8s cubic-bezier(.2,1.4,.4,1); }
+@keyframes champIn { from { transform: scale(.3) rotate(-8deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+.result-name { font-size: clamp(20px, 6vw, 32px); font-weight: 900; }
+
+/* ===== PC/タブレット: 全画面拡張（§5.3） =====
+   横は全幅を使い、縦は画面高さ(vh)に応じて マップ→手札→ログ の順に譲って
+   「自分の場（レーン）」を最優先で確保する。 */
+@media (min-width: 760px) {
+  #scr-game { width: 100%; max-width: none; }
+  #mapWrap { flex: 0 1 30%; min-height: 140px; }
+  .zoneLabel.fieldZone { font-size: 15px; padding: 3px 14px; }
+  .oppChip { font-size: 13px; padding: 6px 11px; gap: 7px; }
+  .oppChip .prog i { width: 16px; height: 16px; font-size: 10.5px; }
+  .pile-card { width: clamp(40px, 6.5vh, 58px); }
+  #logBox { max-height: clamp(52px, 9vh, 108px); font-size: 12.5px; }
+  #midBar { padding: 8px 14px 0; }
+  #lanes { gap: 10px; padding: 6px 14px; min-height: 158px; }
+  .lane { padding: 8px; }
+  .lane header { font-size: 14px; padding: 4px 2px; }
+  .lane header .need, .lane header .done-badge { font-size: 11px; }
+  .lane .slot, .lane .fieldcard { max-width: clamp(48px, 11vh, 84px); }
+  #turnBar .who { font-size: 14px; }
+  #handWrap { padding-top: 6px; }
+  #hand { justify-content: center; min-height: 0; }
+  .handcard { width: clamp(60px, 12vh, 96px); }
+  .btn.action b { font-size: 16px; }
+  .btn.action small { font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

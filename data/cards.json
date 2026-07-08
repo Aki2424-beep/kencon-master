@@ -1,0 +1,27 @@
+{
+  "_comment": "業務段階カード16種の定義（§7.1・§9.3）。svg=assets/svg/gyoumu/ 内のファイル名。available=false はSVG未支給→プレースホルダ描画（§9.8。受領後 true に変えるだけで差し替わる）。",
+  "cards": [
+    { "field": "douro",  "stage": "survey",      "svg": "douro_chousa.svg",   "available": true  },
+    { "field": "douro",  "stage": "planning",    "svg": "douro_keikaku.svg",  "available": false },
+    { "field": "douro",  "stage": "design",      "svg": "douro_sekkei.svg",   "available": false },
+    { "field": "douro",  "stage": "maintenance", "svg": "douro_iji.svg",      "available": false },
+    { "field": "kasen",  "stage": "survey",      "svg": "kasen_chousa.svg",   "available": false },
+    { "field": "kasen",  "stage": "planning",    "svg": "kasen_keikaku.svg",  "available": false },
+    { "field": "kasen",  "stage": "design",      "svg": "kasen_sekkei.svg",   "available": false },
+    { "field": "kasen",  "stage": "maintenance", "svg": "kasen_iji.svg",      "available": false },
+    { "field": "kouwan", "stage": "survey",      "svg": "kouwan_chousa.svg",  "available": false },
+    { "field": "kouwan", "stage": "planning",    "svg": "kouwan_keikaku.svg", "available": false },
+    { "field": "kouwan", "stage": "design",      "svg": "kouwan_sekkei.svg",  "available": false },
+    { "field": "kouwan", "stage": "maintenance", "svg": "kouwan_iji.svg",     "available": false },
+    { "field": "jousui", "stage": "survey",      "svg": "jousui_chousa.svg",  "available": false },
+    { "field": "jousui", "stage": "planning",    "svg": "jousui_keikaku.svg", "available": false },
+    { "field": "jousui", "stage": "design",      "svg": "jousui_sekkei.svg",  "available": false },
+    { "field": "jousui", "stage": "maintenance", "svg": "jousui_iji.svg",     "available": false }
+  ],
+  "specialty": [
+    { "field": "kasen",  "svg": "kasen.svg", "available": true  },
+    { "field": "douro",  "svg": "douro.svg", "available": false },
+    { "field": "kouwan", "svg": "kouwan.svg", "available": false },
+    { "field": "jousui", "svg": "jousui.svg", "available": false }
+  ]
+}
